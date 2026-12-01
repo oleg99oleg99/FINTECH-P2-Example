@@ -138,8 +138,54 @@ it leaves the universe from November (Data Dictionary, Section 4). Neither track
    the prompt changes.
 
 --------------------------------------------------------------------------------
-CHECKPOINT 3 — target Sun 12/6/2026   [TEMPLATE — not yet due]
+CHECKPOINT 3 — committed Tue 12/1/2026 (due Sun 12/6/2026) — pre-registration commit 293cd99 quoted
 --------------------------------------------------------------------------------
-New month: November 2026. Rerun; confirm November holdings match checkpoint 2's Track 1 list. Score
-the checkpoint-2 holdings on November. No new holdings are recorded (the live window ends). Attribution
-plus a pointer to the final report's placebo test and verdict.
+(293cd99 is the commit that locked the rules, code, prompt, red-team log and entry 0 on 9/15. A student
+pair quotes its single 9/20 hash here.)
+
+New month added: November 2026. Extension file panel_returns_2026-11-30.csv: 95 rows, the 94 rows of the
+checkpoint-2 file unchanged plus November 2026, dated 2026-11-30; posted 12/1/2026; SHA-256
+19052c08712178adc764f71b3558972e0bae3bb87c300e3ff25f801f3a0c0916 (matches the Data Dictionary),
+committed with this entry. Rerun the same day the file posted.
+Universe changes: QRVO left the universe in November. Its November cell is a 0.0 placeholder, not a
+return, so it is left out of November's benchmark (199 active names) and out of the placebo's November
+holdings. Two more names were acquired during November and carry final partial-month returns: NWE
+(merged into Black Hills, effective 11/13; last trade 11/13; +6.39%) and ITGR (bought by KKR for $127 a
+share in cash; last trade 11/16; +0.30%). Both count in November and leave the universe from December,
+after the live window. Black Hills now trades as Bright Horizon Energy (HZN); its BKH column uses HZN's
+closes, as the MSGS column uses MSGK's. The frozen analyst held ITGR in November, so its partial month
+counts in that track's score; neither track held QRVO or NWE.
+
+1. Rerun check. strategy.py is byte-identical to the 9/20 commit. Run unchanged on the extended panel, it
+   selects the same November 2026 portfolio as checkpoint 2: 20/20 names match (window Nov 2025 - Apr 2026,
+   rows 82-87). Code and data vintage are intact.
+
+2. Checkpoint-2 holdings scored on November 2026 (equal weights; cost = 2 x 0.0010 x turnover versus the
+   October portfolio; benchmark = equal-weighted average of the 199 active names, no costs). The two
+   portfolios scored, both recorded at checkpoint 2 before November began:
+   TRACK 1 (locked rule), alphabetical:
+   AROC, AVT, ESI, FORM, HP, IRDM, MSGS, MTDR, MTRN, MUSA, OII, PLXS, PTEN, R, SAIA, SLAB, SM, TDW, VIAV, WLK
+   TRACK 2 (frozen prompt, run once 11/2/2026, 5:31 PM Central), verbatim, in the model's order:
+   HAE, AMRX, ITGR, LNTH, PBF, DK, PTEN, SM, CVI, QLYS, SAIC, SLAB, CVLT, STGW, IRDM, MSGS, EAT, CROX, TTC, AVNT
+   Mechanical (Track 1): gross -8.51%, turnover 0.45, cost 0.09%, net -8.60%, gap vs benchmark -7.03pp
+   LLM (Track 2): gross -6.39%, turnover 0.55, cost 0.11%, net -6.50%, gap vs benchmark -4.93pp
+   Benchmark (EW, 199 active names): -1.57% (month).
+   Live record, September-November compounded (the three-way comparison): Track 1 -9.86% (gap -7.83pp)
+   | Track 2 -2.82% (gap -0.79pp) | Benchmark -2.03%.
+   Biggest movers inside the lists: CVI -46.5%, SM -26.7%, DK -26.1%, PBF -23.9%, PTEN -20.2%,
+   MTDR -18.5%, OII -15.8% down; STGW +9.1%, CROX +6.9%, AVNT +6.6% up.
+
+3. No new holdings. The live window ends with November: no December portfolio is chosen for either track,
+   and the frozen prompt is not run (llm_analyst_prompt.md, RUN: "No run at checkpoint 3").
+
+4. Attribution. November was an energy sell-off (the panel's 18 energy names fell 17.0% on average while
+   the benchmark lost 1.6%), and both tracks were caught in it. The rule's seven energy holdings (SM, PTEN,
+   MTDR, OII, HP, AROC, TDW) averaged -16.7% and cost it 5.3 points of its 6.9-point gross gap. The
+   analyst's five energy and refining picks (CVI, SM, DK, PBF, PTEN) averaged -28.7% and cost it 6.8
+   points; its other 15 picks averaged +1.0% and won 2.0 points back. Over the whole live window the
+   pre-registered placebo (the same 1,000 draws, bought and held, same costs) puts Track 1's -7.83pp at
+   the 0.8th percentile and Track 2's -0.79pp at the 43.8th; the 5th to 95th percentile band of
+   three-month gaps is -4.97pp to +4.14pp. Track 1 did worse than all but 8 of the 1,000 random
+   portfolios, but most of that is one concentrated sector bet losing in one month; Track 2 is
+   indistinguishable from luck. The placebo test, the cost decomposition and the verdict are in the final
+   report; nothing in the rules, the code or the prompt changes.

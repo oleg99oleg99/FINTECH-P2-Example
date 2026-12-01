@@ -1,8 +1,8 @@
 # AI Audit Note (individual) — FINTECH-P2-Example
 
 Instructor's worked example of the individual AI Audit Note. This copy covers the AI used through the
-9/20 pre-registration, checkpoint 1 (10/5/2026) and checkpoint 2 (11/2/2026); the version submitted with
-the December final report adds checkpoint 3 and the report-writing AI use. Four standing elements (Semester Overview): tool log; most effective prompts;
+9/20 pre-registration and the three checkpoints (10/5, 11/2 and 12/1/2026); the version submitted with the
+December final report adds the report-writing AI use. Four standing elements (Semester Overview): tool log; most effective prompts;
 AI errors caught with evidence; verification table. No student names appear in any AI-facing file
 (AI Data Use Protocol); the panel is Level 1 public data.
 
@@ -14,6 +14,7 @@ AI errors caught with evidence; verification table. No student names appear in a
 | Claude Fable 5.1 (effort "Max"), claude.ai | Checkpoint 1: the same frozen analyst, run once on the 9/30 briefing table (Mon 10/5/2026, 12:55 AM Central; new empty chat, web search and memory off) | The 9/30 briefing table only |
 | Claude Fable 5.1 (effort "Max"), claude.ai | Checkpoint 2: the same frozen analyst, run once on the 10/30 briefing table (Mon 11/2/2026, 5:31 PM Central; new empty chat, memory and connectors off; the composer no longer offers a web-search switch, and no search was run) | The 10/30 briefing table only |
 | Claude Fable 5.1, claude.ai | AI-assisted coding of the backtest and briefing generator (the course coding loop) | Panel rows (Level 1 public returns) |
+| Claude (Cowork) | Checkpoint 3 (12/1/2026): the placebo simulation loop and the cost decomposition (notebook Cells 14 and 15), checked line by line against the PLACEBO PLAN and COSTS sections of strategy_rules.md; no Track 2 run (the live window has ended) | Panel rows (Level 1 public returns) |
 
 The frozen analyst is a special case: its output is Track 2's data, so it is run under the contract in
 llm_analyst_prompt.md (one run, verbatim paste, one logged retry only if malformed) and never treated
@@ -84,6 +85,22 @@ released September row exactly for all 199 continuing names. QRVO (Qorvo) was ac
 October return uses Yahoo's spin-off-adjusted closes. Both are noted in the extension workbook and the
 Data Dictionary.
 
+(8) Data integrity at checkpoint 3, where three corporate events met the last extension file. QRVO had
+already left the universe, so its November cell is a 0.0 placeholder that the benchmark and the placebo
+leave out. NWE (NorthWestern Energy) merged into Black Hills on 11/13 and ITGR (Integer Holdings) was
+bought by KKR on 11/17; both carry final partial-month returns to their last trades (11/13 and 11/16),
+taken from the merger filings and Yahoo's last daily bars. Black Hills now trades as HZN, so its November
+return uses HZN's closes, as MSGS uses MSGK's. Rebuilding October from the fresh pull reproduced the
+released October row exactly for 197 of 199 names; PBF and BOKF differ by 0.000001 because Yahoo
+re-adjusted both for a November dividend. The released rows were left untouched.
+(9) An AI coding error, caught by a hard failure rather than by reading. The completeness check written
+for the November pull flagged names with no 11/30 bar but not names whose 11/30 bar was empty, so ITGR
+passed it; the panel builder then stopped on the empty value. Tracing it found the KKR acquisition, which
+changes ITGR's November return from "missing" to a final partial month, and ITGR is one of Track 2's
+November picks. The check now treats an empty bar as missing. A second slip, a mis-escaped line break in
+the histogram's footnote, made Restart-and-run-all fail on Cell 14; it was fixed before the commit. Both
+are the kind of error the cold-start rule exists to catch.
+
 ## 4. Verification table (key numbers → primary source, retrieval date)
 | Number | Value | Primary source | Retrieved |
 |---|---|---|---|
@@ -101,6 +118,13 @@ Data Dictionary.
 | October 2026 scores | Track 1 +2.33% net, Track 2 +4.82% net, EW benchmark +5.64%; Sep–Oct compounded −1.39% / +3.94% / −0.47% | notebook Cell 13 on the posted extension file | 11/2/2026 |
 | Placebo, two months | Track 1 gap −0.91pp at the 37th percentile, Track 2 +4.41pp at the 98th | notebook Cell 15 (seed 4075, 1,000 draws) | 11/2/2026 |
 | Track 2 November picks | 20 valid distinct tickers, parsed first try; no exited name; overlap with Track 1 5/20 | claude.ai Fable 5.1 Max run 11/2/2026, outputs/track2_run_2026-10-30_screenshot.jpg | 11/2/2026 |
+| Extension file integrity (checkpoint 3) | SHA-256 19052c08… matches the Data Dictionary; 95 x 200, no missing values | panel_returns_2026-11-30.csv (Yahoo Finance, pulled 12/1/2026) + hashlib in the notebook | 12/1/2026 |
+| Rerun check (checkpoint 3) | strategy.py unchanged; November holdings = checkpoint 2, 20/20 | FINA4075_P2_StrategyLab_2026-11-30.ipynb, Cell 12 | 12/1/2026 |
+| November 2026 scores | Track 1 −8.60% net, Track 2 −6.50% net, EW benchmark (199 active) −1.57% | notebook Cell 13 on the posted extension file | 12/1/2026 |
+| Live record, Sep–Nov 2026 | Track 1 −9.86%, Track 2 −2.82%, EW −2.03%; gaps −7.83pp and −0.79pp | notebook Cell 13 | 12/1/2026 |
+| Placebo test, three months | Track 1 at the 0.8th percentile, Track 2 at the 43.8th; 5th–95th band −4.97pp to +4.14pp | notebook Cell 14 (seed 4075, 1,000 draws, buy and hold) | 12/1/2026 |
+| Costs' share of the gaps | live cost drag 0.37pp (Track 1) and 0.39pp (Track 2); in-sample 0.88% a year, 1.05pp of CAGR | notebook Cell 15 | 12/1/2026 |
+| Corporate events in November | NWE merger effective 11/13 (last trade 11/13); ITGR acquired 11/17 for $127 cash (last trade 11/16); Black Hills renamed Bright Horizon Energy (HZN) | company press releases and 8-K filings; Yahoo Finance daily bars | 12/1/2026 |
 
 Note on this example's construction: the exemplar was assembled with Claude (Cowork) driving the code
 and browser steps; a student's own Audit Note would name whichever tools they used. The discipline is
